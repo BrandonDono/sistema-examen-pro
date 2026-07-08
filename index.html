@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Examen Profesional | Sistema Inteligente de Evaluación</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Fondo -->
+    <div class="background"></div>
+
+    <main class="quiz">
+
+        <!-- =======================
+                HEADER
+        ========================-->
+
+        <header class="header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    ⚖
+                </div>
+
+                <div>
+
+                    <h1>Sistema Inteligente de Evaluación</h1>
+
+                    <p id="materia">
+                        Derecho Constitucional
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="timer">
+
+                    <span>⏱</span>
+
+                    <span id="time">
+                        30:00
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =======================
+            BARRA SUPERIOR
+        ========================-->
+
+        <section class="stats">
+
+            <div class="stat">
+
+                <small>Pregunta</small>
+
+                <h2>
+
+                    <span id="currentQuestion">1</span>
+
+                    /
+
+                    <span id="totalQuestions">20</span>
+
+                </h2>
+
+            </div>
+
+            <div class="stat">
+
+                <small>Aciertos</small>
+
+                <h2 id="score">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="stat">
+
+                <small>Tipo</small>
+
+                <h2 id="questionType">
+                    Normal
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- PROGRESO -->
+
+        <section class="progress-container">
+
+            <div class="progress">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+        </section>
+
+        <!-- =======================
+            CONTENEDOR DEL CASO
+        ========================-->
+
+        <section id="caseContainer" class="case-box">
+
+            <div class="case-title">
+
+                📑 Caso Práctico
+
+            </div>
+
+            <div id="caseText">
+
+                Aquí aparecerá el caso práctico.
+
+            </div>
+
+        </section>
+
+        <!-- =======================
+            TARJETA DE PREGUNTA
+        ========================-->
+
+        <section class="card">
+
+            <div class="question-header">
+
+                <span class="badge">
+
+                    Pregunta
+
+                </span>
+
+                <span id="difficulty" class="difficulty">
+
+                    Media
+
+                </span>
+
+            </div>
+
+            <h2 id="question">
+
+                Cargando pregunta...
+
+            </h2>
+
+            <!-- OPCIONES -->
+
+            <div id="options" class="options">
+
+            </div>
+
+            <!-- Retroalimentación -->
+
+            <div id="feedback" class="feedback">
+
+            </div>
+
+            <!-- Botones -->
+
+            <div class="buttons">
+
+                <button id="confirm">
+
+                    Confirmar respuesta
+
+                </button>
+
+                <button id="next">
+
+                    Siguiente →
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- =======================
+            PANEL LATERAL
+        ========================-->
+
+        <aside class="info">
+
+            <div class="info-card">
+
+                <h3>
+
+                    📚 Información
+
+                </h3>
+
+                <p>
+
+                    Algunas preguntas pueden ser:
+
+                </p>
+
+                <ul>
+
+                    <li>Pregunta tradicional.</li>
+
+                    <li>Pregunta invertida.</li>
+
+                    <li>Relacionar concepto.</li>
+
+                    <li>Caso práctico.</li>
+
+                    <li>Caso con varias preguntas.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>
+
+                    📌 Indicaciones
+
+                </h3>
+
+                <ul>
+
+                    <li>Lee cuidadosamente cada reactivo.</li>
+
+                    <li>No todas las respuestas correctas estarán en el inciso A.</li>
+
+                    <li>Los incisos se mezclan automáticamente.</li>
+
+                    <li>Los casos pueden contener varias preguntas.</li>
+
+                </ul>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- =======================
+        RESULTADOS
+    ========================-->
+
+    <section id="results" class="results">
+
+        <div class="result-card">
+
+            <h2>
+
+                🎉 Examen Finalizado
+
+            </h2>
+
+            <div class="circle">
+
+                <span id="finalScore">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <h3>
+
+                Calificación
+
+            </h3>
+
+            <p id="finalMessage">
+
+                Excelente trabajo.
+
+            </p>
+
+            <div id="review">
+
+            </div>
+
+            <button id="restart">
+
+                Realizar nuevamente
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Loader -->
+
+    <div id="loader">
+
+        <div class="spinner"></div>
+
+    </div>
+
+    <!-- Modal -->
+
+    <div id="modal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>
+
+                ⚠ Atención
+
+            </h2>
+
+            <p id="modalText">
+
+                Mensaje
+
+            </p>
+
+            <button id="closeModal">
+
+                Entendido
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Template de opciones -->
+
+    <template id="optionTemplate">
+
+        <div class="option">
+
+            <div class="letter">
+
+                A
+
+            </div>
+
+            <div class="text">
+
+                Opción
+
+            </div>
+
+        </div>
+
+    </template>
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
